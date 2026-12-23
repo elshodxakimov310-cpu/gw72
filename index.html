@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARBER SIR — Premium Erkaklar Sartaroshxonasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: #131317;
+      --bg-elevated: #1b1b21;
+      --gold: #d4af37;
+      --gold-light: #f3d474;
+      --gold-dark: #9e7e1b;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: rgba(212, 175, 55, 0.22);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 14px;
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===============================
+       AMBIENT GOLD BACKGROUND LAYER
+    =============================== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 50% at 14% 18%, rgba(212, 175, 55, 0.14), transparent 62%),
+        radial-gradient(ellipse 55% 45% at 88% 72%, rgba(158, 126, 27, 0.13), transparent 60%),
+        radial-gradient(circle at 50% 45%, rgba(243, 212, 116, 0.045), transparent 55%),
+        var(--bg-dark);
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 55% 40%, black 15%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at 55% 40%, black 15%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.36;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -110px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(243, 212, 116, 0.28), transparent 70%);
+    }
+
+    .ambient-orb.orb-2 {
+      width: 480px;
+      height: 480px;
+      bottom: -160px;
+      right: -110px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 70%);
+      animation-delay: -6s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(38px, -28px) scale(1.12); }
+    }
+
+    #particlesCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.72;
+    }
+
+    .navbar,
+    .book-stage,
+    footer,
+    .modal-backdrop {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.04em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0a0a0c;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(10, 10, 12, 0.45);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.14);
+      transform: translateY(-3px);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 12, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .logo:hover .logo-icon {
+      transform: rotate(15deg) scale(1.08);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+      font-weight: 500;
+      position: relative;
+      padding: 6px 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* ===============================
+       BOOK 3D PAGE-FLIP SYSTEM
+    =============================== */
+    .book-stage {
+      perspective: 2200px;
+      min-height: 100vh;
+      padding-top: 76px;
+      background: transparent;
+    }
+
+    .book-page {
+      display: none;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      min-height: calc(100vh - 76px);
+      padding: 50px 0 70px;
+      position: relative;
+    }
+
+    .book-page.active {
+      display: block;
+      animation: pageOpen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .book-page.closing {
+      display: block;
+      animation: pageClose 0.45s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+    }
+
+    @keyframes pageOpen {
+      0% {
+        opacity: 0;
+        transform: rotateY(-88deg) translateX(-40px) scale(0.95);
+        filter: brightness(0.45);
+      }
+      55% {
+        opacity: 1;
+        transform: rotateY(10deg) translateX(0) scale(1);
+        filter: brightness(1.06);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) translateX(0) scale(1);
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes pageClose {
+      0% {
+        opacity: 1;
+        transform: rotateY(0deg);
+        filter: brightness(1);
+      }
+      100% {
+        opacity: 0;
+        transform: rotateY(82deg) translateX(40px) scale(0.95);
+        filter: brightness(0.35);
+      }
+    }
+
+    .book-page::before {
+      content: "";
+      position: fixed;
+      top: 76px;
+      left: 0;
+      width: 6px;
+      height: calc(100vh - 76px);
+      background: linear-gradient(180deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* ===============================
+       PAGE ENTRANCE STAGGER ANIMATIONS
+    =============================== */
+    @keyframes revealUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes revealGoldLine {
+      0% {
+        opacity: 0;
+        letter-spacing: 0.32em;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        letter-spacing: 0.16em;
+        transform: translateY(0);
+      }
+    }
+
+    .book-page.active .section-head .subtitle {
+      animation: revealGoldLine 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    .book-page.active .section-head h2,
+    .book-page.active .hero h1 {
+      animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+
+    .book-page.active .section-head p,
+    .book-page.active .hero p {
+      animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+    }
+
+    .book-page.active .hero-badge {
+      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .book-page.active .hero-actions {
+      animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+    }
+
+    .book-page.active .hero-stats {
+      animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+    }
+
+    .book-page.active .filter-tabs {
+      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    }
+
+    .book-page.active .anim-card,
+    .book-page.active .barber-card,
+    .book-page.active .gallery-item,
+    .book-page.active .branch-card,
+    .book-page.active .ba-wrap {
+      animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.28s) both;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      padding-top: 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+    }
+
+    .stat-item h3 {
+      font-size: 1.7rem;
+      color: var(--gold-light);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===============================
+       CARD HOVER & SHIMMER ANIMATION
+    =============================== */
+    .anim-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+
+    .anim-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(243, 212, 116, 0.14),
+        transparent
+      );
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .anim-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--gold) !important;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55),
+                  0 0 22px rgba(212, 175, 55, 0.16);
+    }
+
+    .anim-card:hover::after {
+      left: 140%;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(27, 27, 33, 0.92), rgba(19, 19, 23, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--success);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.92rem;
+    }
+
+    .info-row:last-of-type { border-bottom: none; }
+    .info-row span:first-child { color: var(--text-muted); }
+    .info-row span:last-child { font-weight: 600; text-align: right; }
+
+    /* Section Head */
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head .subtitle {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Filters */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: rgba(19, 19, 23, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: rgba(19, 19, 23, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .service-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .duration {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pick-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pick-btn:hover {
+      background: var(--gold);
+      color: #0a0a0c;
+    }
+
+    /* Barbers 3D Flip Cards */
+    .barbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .barber-card {
+      height: 390px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .barber-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .barber-card:hover .barber-inner {
+      transform: rotateY(180deg);
+    }
+
+    .barber-front, .barber-back {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+    }
+
+    .barber-front {
+      background: rgba(19, 19, 23, 0.94);
+      padding: 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .barber-avatar {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--bg-elevated));
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      transition: transform 0.4s ease;
+    }
+
+    .barber-card:hover .barber-avatar {
+      transform: scale(1.08);
+    }
+
+    .barber-role {
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin: 6px 0 12px;
+    }
+
+    .barber-front p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .barber-rating {
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .barber-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .barber-back {
+      transform: rotateY(180deg);
+      background: #131317;
+      border-color: var(--gold);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .barber-back img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.6s ease;
+    }
+
+    .barber-card:hover .barber-back img {
+      transform: scale(1.06);
+    }
+
+    .barber-back-info {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .barber-back-info h3 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .barber-back-info p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    /* Gallery 3D Flip Cards */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-item {
+      height: 290px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .gallery-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-item:hover .gallery-inner {
+      transform: rotateY(180deg);
+    }
+
+    .gallery-front, .gallery-back {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .gallery-front {
+      background: linear-gradient(145deg, rgba(27, 27, 34, 0.96), rgba(16, 16, 20, 0.96));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+    }
+
+    .gallery-front .gal-bg-icon {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 3.4rem;
+      opacity: 0.22;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-front h4 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .gallery-front span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-back {
+      transform: rotateY(180deg);
+      background: #131317;
+      border-color: var(--gold);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-back img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover .gallery-back img {
+      transform: scale(1.06);
+    }
+
+    .gallery-back-info {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .gallery-back-info h4 {
+      color: var(--gold-light);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .gallery-back-info p {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    /* ===============================
+       BEFORE / AFTER SLIDER
+    =============================== */
+    .ba-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .ba-container {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+      user-select: none;
+      background: #111115;
+    }
+
+    .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .ba-after {
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .ba-label {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(10, 10, 12, 0.78);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .ba-label.left { left: 16px; }
+    .ba-label.right { right: 16px; }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      transform: translateX(-50%);
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 0 18px rgba(243, 212, 116, 0.65);
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0a0a0c;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 0 0 4px rgba(212, 175, 55, 0.25);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 7;
+      margin: 0;
+    }
+
+    .ba-caption {
+      margin-top: 20px;
+      background: rgba(19, 19, 23, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ba-caption h3 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .ba-caption p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Branches 3D Flip Cards */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .branch-card {
+      height: 410px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .branch-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .branch-card:hover .branch-inner {
+      transform: rotateY(180deg);
+    }
+
+    .branch-front, .branch-back {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .branch-front {
+      background: linear-gradient(160deg, rgba(27, 27, 33, 0.95), rgba(19, 19, 23, 0.95));
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .branch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .branch-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .branch-front h3 {
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .branch-front p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .branch-meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 8px;
+    }
+
+    .branch-back {
+      transform: rotateY(180deg);
+      background: #131317;
+      border-color: var(--gold);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .branch-back img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.6s ease;
+    }
+
+    .branch-card:hover .branch-back img {
+      transform: scale(1.06);
+    }
+
+    .branch-back-info {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .branch-back-info h3 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .branch-back-info p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    /* Booking Section (Overflow & min-width fix) */
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .booking-wrap > *,
+    .form-grid > *,
+    .form-group {
+      min-width: 0;
+    }
+
+    .panel {
+      background: rgba(19, 19, 23, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    #bookingForm.anim-card {
+      overflow: visible;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+      margin-top: 16px;
+    }
+
+    .history-item {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .history-info h4 {
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .history-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 50px;
+    }
+
+    .review-card {
+      background: rgba(19, 19, 23, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .stars { color: var(--gold-light); margin-bottom: 12px; font-size: 1rem; }
+    .review-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; font-style: italic; }
+    .reviewer { font-weight: 600; font-size: 0.92rem; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: rgba(19, 19, 23, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      padding: 0 22px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      background: rgba(7, 7, 9, 0.92);
+      padding: 48px 0 26px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 30px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .footer-col p, .footer-col a {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 30px;
+      text-align: center;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .receipt-box {
+      background: var(--bg-elevated);
+      border: 1px dashed var(--gold-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .booking-wrap, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #0d0d10;
+        flex-direction: column;
+        padding: 24px;
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: block; }
+      .form-grid { grid-template-columns: 1fr; }
+      .ba-container { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Gold Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+    <canvas id="particlesCanvas"></canvas>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" onclick="openPage('home')">
+        <span class="logo-icon">✂</span>
+        <span class="brand-font gold-text">BARBER SIR</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-item active" data-page="home">Bosh sahifa</a></li>
+        <li><a class="nav-item" data-page="services">Xizmatlar</a></li>
+        <li><a class="nav-item" data-page="barbers">Ustalar</a></li>
+        <li><a class="nav-item" data-page="gallery">Galereya</a></li>
+        <li><a class="nav-item" data-page="before-after">Oldin/Keyin</a></li>
+        <li><a class="nav-item" data-page="branches">Filiallar</a></li>
+        <li><a class="nav-item" data-page="booking">Band qilish</a></li>
+        <li><a class="nav-item" data-page="faq">FAQ</a></li>
+      </ul>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button onclick="openPage('booking')" class="btn btn-gold" style="padding:10px 20px; font-size:0.86rem;">Joy band qilish</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D Book Stage -->
+  <main class="book-stage">
+
+    <!-- Page 1: Home -->
+    <section class="book-page active" id="page-home">
+      <div class="container hero hero-grid">
+        <div>
+          <span class="hero-badge">✦ Toshkent, Sergeli tumani • Premium Barbershop</span>
+          <h1>Haqiqiy erkaklar uslubi va <span class="gold-text">mukammal qirquv</span></h1>
+          <p>
+            <strong>BARBER SIR</strong> — zamonaviy fade, klassik soch turmaklari, qirollik soqol olish va yuz parvarishi bir joyda. Tajribali ustalar va qulay atmosfera sizni kutmoqda.
+          </p>
+          <div class="hero-actions">
+            <button onclick="openPage('booking')" class="btn btn-gold">Onlayn yozilish</button>
+            <button onclick="openPage('before-after')" class="btn btn-outline">Oldin / Keyin natijalar</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3>3 ta</h3>
+              <span>Filial (Toshkent)</span>
+            </div>
+            <div class="stat-item">
+              <h3>4 200+</h3>
+              <span>Mamnun mijozlar</span>
+            </div>
+            <div class="stat-item">
+              <h3>4.9 ★</h3>
+              <span>O‘rtacha reyting</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card anim-card" style="--delay: 0.34s;">
+          <div class="hero-card-header">
+            <div>
+              <h3 class="gold-text">Ish jadvali</h3>
+              <small style="color:var(--text-muted);">Har kuni dam olishsiz</small>
+            </div>
+            <span class="status-dot">Hozir ochiq</span>
+          </div>
+          <div class="info-row"><span>Dushanba – Juma</span><span>09:00 – 22:00</span></div>
+          <div class="info-row"><span>Shanba – Yakshanba</span><span>10:00 – 23:00</span></div>
+          <div class="info-row"><span>Asosiy filial</span><span>Toshkent, Sergeli 4-mavze</span></div>
+          <div class="info-row"><span>Telefon</span><span>+998 90 123 45 67</span></div>
+          <div class="info-row"><span>Bepul xizmat</span><span>Choy / Kofe / Wi-Fi</span></div>
+          <button onclick="openPage('booking')" class="btn btn-gold" style="width:100%; margin-top:20px;">Bugunga navbat olish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Services -->
+    <section class="book-page" id="page-services">
+      <div class="container">
+        <div class="section-head">
+          <span class="subtitle">Xizmatlar ro‘yxati</span>
+          <h2>Narxlar va <span class="gold-text">paketlar</span></h2>
+          <p>Har bir xizmat bosh yuvish, professional styling va bepul ichimlikni o‘z ichiga oladi.</p>
+        </div>
+
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-btn active" data-filter="all">Barchasi</button>
+          <button class="filter-btn" data-filter="hair">Soch turmaklari</button>
+          <button class="filter-btn" data-filter="beard">Soqol va parvarish</button>
+          <button class="filter-btn" data-filter="combo">VIP Paketlar</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Page 3: Barbers -->
+    <section class="book-page" id="page-barbers">
+      <div class="container">
+        <div class="section-head">
+          <span class="subtitle">Bizning jamoa</span>
+          <h2>Tajribali <span class="gold-text">barberlar</span></h2>
+          <p>Har bir usta ustiga sichqonchani olib boring — rasm va ma’lumot bilan ochiladi.</p>
+        </div>
+        <div class="barbers-grid" id="barbersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Page 4: Gallery -->
+    <section class="book-page" id="page-gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="subtitle">Portfolio</span>
+          <h2>Eng mashhur <span class="gold-text">ishlarimiz</span></h2>
+          <p>Har bir uslub ustiga sichqonchani olib boring — kartochka rasm va ma’lumot bilan ochiladi.</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Page 5: Before / After Slider -->
+    <section class="book-page" id="page-before-after">
+      <div class="container">
+        <div class="section-head">
+          <span class="subtitle">Jonli natija</span>
+          <h2>Oldin va <span class="gold-text">Keyin</span></h2>
+          <p>O‘rtadagi oltin chiziqni chapga yoki o‘ngga surib, o‘zgarishni ko‘ring.</p>
+        </div>
+
+        <div class="filter-tabs" id="baTabs">
+          <button class="filter-btn active" data-ba="0">Skin Fade</button>
+          <button class="filter-btn" data-ba="1">Soqol dizayni</button>
+          <button class="filter-btn" data-ba="2">Classic Crop</button>
+        </div>
+
+        <div class="ba-wrap" style="--delay: 0.3s;">
+          <div class="ba-container" id="baContainer">
+            <img id="baBeforeImg" class="ba-img ba-before" src="" alt="Oldin" />
+            <img id="baAfterImg" class="ba-img ba-after" src="" alt="Keyin" />
+            <span class="ba-label left">Oldin</span>
+            <span class="ba-label right">Keyin</span>
+            <div class="ba-divider" id="baDivider"></div>
+            <div class="ba-handle" id="baHandle">⇄</div>
+            <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Oldin va keyin slayd" />
+          </div>
+
+          <div class="ba-caption">
+            <div>
+              <h3 id="baTitle">Skin Fade + Styling</h3>
+              <p id="baDesc">Usta: Elshod • Vaqt: 40 daqiqa • Sergeli filial</p>
+            </div>
+            <button class="btn btn-gold" onclick="pickServiceFromBA()">Shu uslubga yozilish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 6: Branches -->
+    <section class="book-page" id="page-branches">
+      <div class="container">
+        <div class="section-head">
+          <span class="subtitle">Manzillar va lokatsiyalar</span>
+          <h2>Bizning <span class="gold-text">filiallarimiz</span></h2>
+          <p>Sizga yaqin filialni tanlang — kartochka ustiga borganda rasm va qo‘shimcha ma’lumot ochiladi.</p>
+        </div>
+
+        <div class="filter-tabs" id="branchFilterTabs">
+          <button class="filter-btn active" data-branch-filter="all">Barchasi (3)</button>
+          <button class="filter-btn" data-branch-filter="sergeli">Sergeli</button>
+          <button class="filter-btn" data-branch-filter="chilonzor">Chilonzor</button>
+          <button class="filter-btn" data-branch-filter="yunusobod">Yunusobod</button>
+        </div>
+
+        <div class="branches-grid" id="branchesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Page 7: Booking -->
+    <section class="book-page" id="page-booking">
+      <div class="container">
+        <div class="section-head">
+          <span class="subtitle">Onlayn navbat</span>
+          <h2>Joy <span class="gold-text">band qilish</span></h2>
+          <p>Ma’lumotlarni kiriting va bir zumda elektron chekingizni oling.</p>
+        </div>
+
+        <div class="booking-wrap">
+          <form class="panel anim-card" id="bookingForm" style="--delay: 0.28s;">
+            <h3 style="margin-bottom:20px;" class="gold-text">Bron ma’lumotlari</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="clientName">Ismingiz</label>
+                <input type="text" id="clientName" placeholder="Masalan: Jasur" required />
+              </div>
+              <div class="form-group">
+                <label for="clientPhone">Telefon raqam</label>
+                <input type="tel" id="clientPhone" placeholder="+998 90 000 00 00" required />
+              </div>
+              <div class="form-group">
+                <label for="branchSelect">Filial</label>
+                <select id="branchSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="serviceSelect">Xizmat turi</label>
+                <select id="serviceSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="barberSelect">Ustani tanlang</label>
+                <select id="barberSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="bookDate">Sana</label>
+                <input type="date" id="bookDate" required />
+              </div>
+              <div class="form-group">
+                <label for="bookTime">Vaqt</label>
+                <select id="bookTime" required>
+                  <option value="10:00">10:00</option>
+                  <option value="11:30">11:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:30">16:30</option>
+                  <option value="18:00">18:00</option>
+                  <option value="19:30">19:30</option>
+                  <option value="21:00">21:00</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="bookNote">Qo‘shimcha izoh (ixtiyoriy)</label>
+                <textarea id="bookNote" rows="3" placeholder="Masalan: Low fade va soqol konturini chiroyli qilib bering..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;">Bronni tasdiqlash</button>
+          </form>
+
+          <div class="panel anim-card" style="--delay: 0.38s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 class="gold-text">Bronlar tarixi</h3>
+              <button type="button" id="clearHistory" class="del-btn">Tozalash</button>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.85rem; margin-top:6px;">
+              Barcha bronlaringiz brauzer xotirasida (LocalStorage) saqlanadi.
+            </p>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 8: FAQ & Reviews -->
+    <section class="book-page" id="page-faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="subtitle">Mijozlar fikri</span>
+          <h2>Biz haqimizda <span class="gold-text">sharhlar</span></h2>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card anim-card" style="--delay: 0.25s;">
+            <div class="stars">★★★★★</div>
+            <p>“Sergelidagi eng zo‘r barbershop! Skin fade juda tekis va chiroyli chiqdi. Atmosfera ham gap yo‘q.”</p>
+            <div class="reviewer">Sardor Karimov</div>
+          </div>
+          <div class="review-card anim-card" style="--delay: 0.35s;">
+            <div class="stars">★★★★★</div>
+            <p>“Qirollik soqol olish xizmatini sinab ko‘rdim — issiq sochiq va parvarish juda yoqdi. Albatta yana kelaman.”</p>
+            <div class="reviewer">Bekzod Toshmatov</div>
+          </div>
+          <div class="review-card anim-card" style="--delay: 0.45s;">
+            <div class="stars">★★★★★</div>
+            <p>“Onlayn yozilish juda qulay ekan. Kutmasdan o‘z vaqtida kirib, 40 daqiqada zo‘r turmak bilan chiqdim.”</p>
+            <div class="reviewer">Azizbek Rahimov</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="subtitle">Savol-javob</span>
+          <h2>Ko‘p beriladigan <span class="gold-text">savollar</span></h2>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item anim-card" style="--delay: 0.3s;">
+            <button class="faq-q">Oldindan yozilish shartmi? <span>+</span></button>
+            <div class="faq-a">Yo‘q, lekin kechki soatlar va dam olish kunlari navbat ko‘p bo‘lgani uchun sayt orqali oldindan joy band qilishingizni tavsiya qilamiz.</div>
+          </div>
+          <div class="faq-item anim-card" style="--delay: 0.38s;">
+            <button class="faq-q">To‘lov qanday usullarda qabul qilinadi? <span>+</span></button>
+            <div class="faq-a">Naqd pul, Uzcard, Humo, Click va Payme orqali to‘lov qilishingiz mumkin.</div>
+          </div>
+          <div class="faq-item anim-card" style="--delay: 0.46s;">
+            <button class="faq-q">Bolalar soch turmagi ham bormi? <span>+</span></button>
+            <div class="faq-a">Albatta! 12 yoshgacha bo‘lgan bolajonlar uchun maxsus chegirmali va ehtiyotkor soch kesish xizmatimiz mavjud.</div>
+          </div>
+          <div class="faq-item anim-card" style="--delay: 0.54s;">
+            <button class="faq-q">Asboblar qanday sterilizatsiya qilinadi? <span>+</span></button>
+            <div class="faq-a">Har bir mijozdan so‘ng barcha qaychi va mashinkalar maxsus antiseptik va UV-sterilizatorda tozalanadi. Ustaralar faqat bir martalik ishlatiladi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom:14px;" onclick="openPage('home')">
+            <span class="logo-icon">✂</span>
+            <span class="brand-font gold-text">BARBER SIR</span>
+          </div>
+          <p>Zamonaviy erkaklar uslubi, sifatli parvarish va qulay atmosfera. Toshkent shahri bo‘ylab 3 ta filial.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Bo‘limlar</h4>
+          <a onclick="openPage('services')">Xizmatlar</a>
+          <a onclick="openPage('barbers')">Ustalar</a>
+          <a onclick="openPage('gallery')">Galereya</a>
+          <a onclick="openPage('before-after')">Oldin / Keyin</a>
+          <a onclick="openPage('branches')">Filiallar</a>
+          <a onclick="openPage('booking')">Band qilish</a>
+        </div>
+        <div class="footer-col">
+          <h4>Bog‘lanish</h4>
+          <p>📍 Toshkent, Sergeli 4-mavze</p>
+          <p>📞 +998 90 123 45 67</p>
+          <p>📸 @barber_sir</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 BARBER SIR. Barcha huquqlar himoyalangan.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal-box">
+      <div style="font-size:2.6rem; margin-bottom:8px;">✅</div>
+      <h3 class="gold-text">Bron qabul qilindi!</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">
+        Elektron chekingiz tayyor. Sizni kutib qolamiz!
+      </p>
+      <div class="receipt-box" id="receiptContent"></div>
+      <button class="btn btn-gold" id="closeModal" style="width:100%;">Yopish</button>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="galleryModal">
+    <div class="modal-box">
+      <img id="galImg" src="" alt="" style="width:100%; height:190px; object-fit:cover; border-radius:12px; margin-bottom:14px; border:1px solid var(--border);" />
+      <h3 class="gold-text" id="galTitle"></h3>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin:12px 0 20px;" id="galDesc"></p>
+      <button class="btn btn-outline" id="closeGalModal" style="width:100%;">Yopish</button>
+    </div>
+  </div>
+
+  <script>
+    // ===============================
+    // AMBIENT GOLD PARTICLES
+    // ===============================
+    (function initAmbientParticles() {
+      const canvas = document.getElementById('particlesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(48, Math.max(20, Math.floor((width * height) / 38000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.9 + Math.random() * 2.1,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -0.15 - Math.random() * 0.35,
+          alpha: 0.18 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.015;
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 212, 116, ${twinkle.toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      draw();
+    })();
+
+    // ===============================
+    // 3D BOOK PAGE SWITCHER
+    // ===============================
+    let currentPage = 'home';
+    let isFlipping = false;
+
+    function applyStaggerDelays(pageEl) {
+      const cards = pageEl.querySelectorAll('.anim-card, .barber-card, .gallery-item, .branch-card, .ba-wrap');
+      cards.forEach((el, idx) => {
+        el.style.setProperty('--delay', `${0.26 + idx * 0.08}s`);
+      });
+    }
+
+    function openPage(pageId) {
+      if (pageId === currentPage || isFlipping) return;
+      isFlipping = true;
+
+      const oldEl = document.getElementById(`page-${currentPage}`);
+      const newEl = document.getElementById(`page-${pageId}`);
+
+      document.querySelectorAll('.nav-item').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+
+      document.getElementById('navLinks').classList.remove('open');
+
+      oldEl.classList.remove('active');
+      oldEl.classList.add('closing');
+
+      setTimeout(() => {
+        oldEl.classList.remove('closing');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        applyStaggerDelays(newEl);
+        newEl.classList.add('active');
+        currentPage = pageId;
+        setTimeout(() => { isFlipping = false; }, 650);
+      }, 380);
+    }
+
+    document.querySelectorAll('.nav-item').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPage(link.dataset.page);
+      });
+    });
+
+    // ===============================
+    // DATA & RENDERING
+    // ===============================
+    const servicesData = [
+      { id: 'fade', cat: 'hair', name: 'Skin Fade / Low Fade', price: '80 000 so‘m', time: '40 daqiqa', desc: 'Zamonaviy silliq o‘tishli soch turmagi, bosh yuvish va styling.' },
+      { id: 'classic', cat: 'hair', name: 'Klassik soch turmagi', price: '70 000 so‘m', time: '35 daqiqa', desc: 'Qaychi va mashinka yordamida didli va tartibli klassik qirquv.' },
+      { id: 'kids', cat: 'hair', name: 'Bolalar soch turmagi', price: '50 000 so‘m', time: '30 daqiqa', desc: '12 yoshgacha bo‘lgan bolalar uchun qulay va ehtiyotkor xizmat.' },
+      { id: 'beard', cat: 'beard', name: 'Soqol shakllantirish', price: '50 000 so‘m', time: '25 daqiqa', desc: 'Aniq kontur, moylar bilan yumshatish va ustara bilan tozalash.' },
+      { id: 'royal', cat: 'beard', name: 'Qirollik soqol olish', price: '75 000 so‘m', time: '40 daqiqa', desc: 'Issiq sochiq, ko‘pik, xavfli ustara va tinchlantiruvchi balzam.' },
+      { id: 'blackmask', cat: 'beard', name: 'Qora niqob (Yuz parvarishi)', price: '45 000 so‘m', time: '20 daqiqa', desc: 'Yuz terisini chuqur tozalash va qora nuqtalardan xalos bo‘lish.' },
+      { id: 'combo1', cat: 'combo', name: 'VIP Paket: Soch + Soqol', price: '115 000 so‘m', time: '65 daqiqa', desc: 'Istalgan soch turmagi, soqol shakllantirish va bosh yuvish.' },
+      { id: 'combo2', cat: 'combo', name: 'Full Gentleman Paket', price: '160 000 so‘m', time: '90 daqiqa', desc: 'Soch, qirollik soqol, qora niqob, mum (vosk) va yuz massaji.' }
+    ];
+
+    const barbersData = [
+      {
+        id: 'elshod',
+        name: 'Elshod',
+        role: 'Top Barber / Asoschi',
+        exp: '6 yil tajriba',
+        rating: '5.0 ★',
+        desc: 'Skin Fade, zamonaviy teksturali turmaklar va VIP styling ustasi.',
+        img: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sardor',
+        name: 'Sardor',
+        role: 'Senior Barber',
+        exp: '4 yil tajriba',
+        rating: '4.9 ★',
+        desc: 'Klassik qirquvlar va soqol shakllantirish bo‘yicha mutaxassis.',
+        img: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'temur',
+        name: 'Temur',
+        role: 'Master Barber',
+        exp: '3 yil tajriba',
+        rating: '4.8 ★',
+        desc: 'Yoshlar uchun kreativ soch turmaklari va bolalar bilan ishlash ustasi.',
+        img: 'https://images.unsplash.com/photo-1599351431613-18ef1335e7c4?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const galleryData = [
+      {
+        icon: '💈',
+        title: 'High Skin Fade',
+        desc: 'Yon tomonlari nolga tushirilgan, tepa qismi hajmli zamonaviy uslub. Styling va bosh yuvish bilan.',
+        img: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        icon: '✂️',
+        title: 'Classic Pompadour',
+        desc: 'To‘y va rasmiy tadbirlar uchun ideal klassik ko‘rinish. Yuz tuzilishiga moslab kesiladi.',
+        img: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        icon: '🧔',
+        title: 'Royal Beard Design',
+        desc: 'Aniq soqol konturi, issiq sochiq va xavfli ustara bilan mukammal qirollik parvarishi.',
+        img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        icon: '🔥',
+        title: 'Textured Crop',
+        desc: 'Yoshlar orasida eng ommabop, parvarishi oson va chiroyli zamonaviy teksturali turmak.',
+        img: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const beforeAfterData = [
+      {
+        title: 'Skin Fade + Styling',
+        desc: 'Usta: Elshod • Vaqt: 40 daqiqa • Sergeli filial',
+        service: 'Skin Fade / Low Fade',
+        before: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=80',
+        after: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        title: 'Royal Beard Design',
+        desc: 'Usta: Sardor • Vaqt: 25 daqiqa • Chilonzor filial',
+        service: 'Soqol shakllantirish',
+        before: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80',
+        after: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        title: 'Textured Classic Crop',
+        desc: 'Usta: Temur • Vaqt: 35 daqiqa • Yunusobod filial',
+        service: 'Klassik soch turmagi',
+        before: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1000&q=80',
+        after: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80'
+      }
+    ];
+
+    const branchesData = [
+      {
+        id: 'sergeli',
+        name: 'Sergeli filial (Asosiy)',
+        district: 'Sergeli tumani',
+        address: 'Sergeli 4-mavze, asosiy ko‘cha',
+        hours: '09:00 – 22:00',
+        phone: '+998 90 123 45 67',
+        chairs: '6 ta kreslo',
+        parking: 'Bepul avtoturargoh bor',
+        desc: 'Birinchi va eng katta filialimiz. VIP xona, bepul kofe va 6 nafar usta xizmat ko‘rsatadi.',
+        mapUrl: 'https://maps.google.com/?q=Sergeli+4-mavze+Toshkent',
+        img: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chilonzor',
+        name: 'Chilonzor filial',
+        district: 'Chilonzor tumani',
+        address: 'Chilonzor 9-kvartal, metro yaqinida',
+        hours: '09:30 – 22:30',
+        phone: '+998 90 234 56 78',
+        chairs: '4 ta kreslo',
+        parking: 'Metroga 3 daqiqa piyoda',
+        desc: 'Zamonaviy interyer, tez navbat va yuz parvarishi bo‘yicha maxsus muolajalar.',
+        mapUrl: 'https://maps.google.com/?q=Chilonzor+9-kvartal+Toshkent',
+        img: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'yunusobod',
+        name: 'Yunusobod filial',
+        district: 'Yunusobod tumani',
+        address: 'Yunusobod 4-mavze, markaziy yo‘l',
+        hours: '10:00 – 23:00',
+        phone: '+998 90 345 67 89',
+        chairs: '5 ta kreslo',
+        parking: 'Kechki ish vaqti (23:00 gacha)',
+        desc: 'Kechki payt ishlovchilar uchun qulay grafik, premium kosmetika va qulay kutish zonasi.',
+        mapUrl: 'https://maps.google.com/?q=Yunusobod+4-mavze+Toshkent',
+        img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const servicesGrid = document.getElementById('servicesGrid');
+    const barbersGrid = document.getElementById('barbersGrid');
+    const galleryGrid = document.getElementById('galleryGrid');
+    const branchesGrid = document.getElementById('branchesGrid');
+    const branchSelect = document.getElementById('branchSelect');
+    const serviceSelect = document.getElementById('serviceSelect');
+    const barberSelect = document.getElementById('barberSelect');
+
+    function renderServices(filter = 'all') {
+      const list = filter === 'all' ? servicesData : servicesData.filter(s => s.cat === filter);
+      servicesGrid.innerHTML = list.map((s, i) => `
+        <div class="service-card anim-card" style="--delay: ${0.26 + i * 0.06}s;">
+          <div>
+            <div class="service-tag">${s.cat === 'hair' ? 'Soch' : s.cat === 'beard' ? 'Parvarish' : 'VIP Paket'}</div>
+            <h3>${s.name}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <div class="service-foot">
+            <div>
+              <div class="price">${s.price}</div>
+              <div class="duration">⏱ ${s.time}</div>
+            </div>
+            <button class="pick-btn" onclick="pickService('${s.name}')">Tanlash</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickService(name) {
+      serviceSelect.value = name;
+      openPage('booking');
+    }
+
+    function renderBarbers() {
+      barbersGrid.innerHTML = barbersData.map((b, i) => `
+        <div class="barber-card" style="--delay: ${0.28 + i * 0.1}s;">
+          <div class="barber-inner">
+            <div class="barber-front">
+              <div>
+                <div class="barber-avatar">${b.name[0]}</div>
+                <h3>${b.name}</h3>
+                <div class="barber-role">${b.role} • ${b.exp}</div>
+                <p>${b.desc}</p>
+                <div class="barber-rating">${b.rating}</div>
+              </div>
+              <div style="width:100%;">
+                <button class="btn btn-outline" style="width:100%; padding:10px; margin-bottom:8px;" onclick="pickBarber('${b.name}')">Ustani tanlash</button>
+                <div class="barber-hint">Rasm va ma’lumot uchun ustiga boring →</div>
+              </div>
+            </div>
+            <div class="barber-back">
+              <img src="${b.img}" alt="${b.name}" />
+              <div class="barber-back-info">
+                <div>
+                  <h3>${b.name}</h3>
+                  <div class="barber-role" style="margin:2px 0 8px;">${b.role} • ${b.rating}</div>
+                  <p>${b.desc}</p>
+                </div>
+                <button class="btn btn-gold" style="width:100%; padding:10px;" onclick="pickBarber('${b.name}')">Ustani tanlash</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickBarber(name) {
+      barberSelect.value = name;
+      openPage('booking');
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = galleryData.map((g, i) => `
+        <div class="gallery-item" style="--delay: ${0.28 + i * 0.09}s;" onclick="openGallery(${i})">
+          <div class="gallery-inner">
+            <div class="gallery-front">
+              <div class="gal-bg-icon">${g.icon}</div>
+              <h4>${g.title}</h4>
+              <span>Sichqonchani olib boring →</span>
+            </div>
+            <div class="gallery-back">
+              <img src="${g.img}" alt="${g.title}" />
+              <div class="gallery-back-info">
+                <h4>${g.title}</h4>
+                <p>${g.desc}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===============================
+    // BEFORE / AFTER SLIDER LOGIC
+    // ===============================
+    let currentBAIndex = 0;
+    const baRange = document.getElementById('baRange');
+    const baAfterImg = document.getElementById('baAfterImg');
+    const baBeforeImg = document.getElementById('baBeforeImg');
+    const baDivider = document.getElementById('baDivider');
+    const baHandle = document.getElementById('baHandle');
+    const baTitle = document.getElementById('baTitle');
+    const baDesc = document.getElementById('baDesc');
+
+    function updateBASlider(val) {
+      baAfterImg.style.clipPath = `inset(0 0 0 ${val}%)`;
+      baDivider.style.left = `${val}%`;
+      baHandle.style.left = `${val}%`;
+    }
+
+    function loadBAItem(index) {
+      currentBAIndex = index;
+      const item = beforeAfterData[index];
+      baBeforeImg.src = item.before;
+      baAfterImg.src = item.after;
+      baTitle.textContent = item.title;
+      baDesc.textContent = item.desc;
+      baRange.value = 50;
+      updateBASlider(50);
+    }
+
+    function pickServiceFromBA() {
+      const item = beforeAfterData[currentBAIndex];
+      pickService(item.service);
+    }
+
+    baRange.addEventListener('input', (e) => updateBASlider(e.target.value));
+
+    document.querySelectorAll('#baTabs .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#baTabs .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadBAItem(Number(btn.dataset.ba));
+      });
+    });
+
+    function renderBranches(filter = 'all') {
+      const list = filter === 'all' ? branchesData : branchesData.filter(b => b.id === filter);
+      branchesGrid.innerHTML = list.map((b, i) => `
+        <div class="branch-card" style="--delay: ${0.28 + i * 0.1}s;">
+          <div class="branch-inner">
+            <div class="branch-front">
+              <div>
+                <div class="branch-top">
+                  <span class="branch-badge">${b.district}</span>
+                  <span class="status-dot">Ochiq</span>
+                </div>
+                <h3>${b.name}</h3>
+                <p>${b.desc}</p>
+                <div class="branch-meta">
+                  <div class="info-row"><span>Manzil</span><span>${b.address}</span></div>
+                  <div class="info-row"><span>Ish vaqti</span><span>${b.hours}</span></div>
+                  <div class="info-row"><span>Telefon</span><span>${b.phone}</span></div>
+                  <div class="info-row"><span>Imkoniyat</span><span>${b.chairs}</span></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:12px;">
+                <button class="btn btn-gold" style="flex:1; padding:10px; font-size:0.86rem;" onclick="pickBranch('${b.name}')">Shu filialga yozilish</button>
+                <a class="btn btn-outline" style="padding:10px 14px; font-size:0.86rem;" href="${b.mapUrl}" target="_blank" rel="noopener">Xarita</a>
+              </div>
+            </div>
+            <div class="branch-back">
+              <img src="${b.img}" alt="${b.name}" />
+              <div class="branch-back-info">
+                <div>
+                  <h3>${b.name}</h3>
+                  <p>📍 ${b.address}<br/>🚗 ${b.parking}<br/>📞 ${b.phone}</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button class="btn btn-gold" style="flex:1; padding:10px; font-size:0.86rem;" onclick="pickBranch('${b.name}')">Navbat olish</button>
+                  <a class="btn btn-outline" style="padding:10px 14px; font-size:0.86rem;" href="${b.mapUrl}" target="_blank" rel="noopener">Xarita</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickBranch(name) {
+      branchSelect.value = name;
+      openPage('booking');
+    }
+
+    function openGallery(index) {
+      const g = galleryData[index];
+      document.getElementById('galImg').src = g.img;
+      document.getElementById('galImg').alt = g.title;
+      document.getElementById('galTitle').textContent = g.title;
+      document.getElementById('galDesc').textContent = g.desc;
+      document.getElementById('galleryModal').classList.add('show');
+    }
+
+    // Populate selects
+    branchSelect.innerHTML = branchesData.map(b => `<option value="${b.name}">${b.name} (${b.address})</option>`).join('');
+    serviceSelect.innerHTML = servicesData.map(s => `<option value="${s.name}">${s.name} (${s.price})</option>`).join('');
+    barberSelect.innerHTML = barbersData.map(b => `<option value="${b.name}">${b.name} — ${b.role}</option>`).join('');
+
+    // Filter tabs (Services)
+    document.querySelectorAll('#filterTabs .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterTabs .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderServices(btn.dataset.filter);
+      });
+    });
+
+    // Filter tabs (Branches)
+    document.querySelectorAll('#branchFilterTabs .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#branchFilterTabs .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBranches(btn.dataset.branchFilter);
+      });
+    });
+
+    // Mobile menu
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('open');
+        q.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+      });
+    });
+
+    // Default date = today
+    document.getElementById('bookDate').valueAsDate = new Date();
+
+    // Booking & LocalStorage
+    const historyList = document.getElementById('historyList');
+    const getBookings = () => JSON.parse(localStorage.getItem('barber_sir_bookings') || '[]');
+
+    function renderHistory() {
+      const items = getBookings();
+      if (!items.length) {
+        historyList.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">Hozircha bronlar yo‘q. Chapdagi forma orqali yoziling.</p>`;
+        return;
+      }
+      historyList.innerHTML = items.map((item, idx) => `
+        <div class="history-item">
+          <div class="history-info">
+            <h4>${item.service}</h4>
+            <p>${item.name} • ${item.branch || 'Sergeli filial'} • Usta: ${item.barber}</p>
+            <p>📅 ${item.date} | ⏰ ${item.time} | Kod: #${item.code}</p>
+          </div>
+          <button class="del-btn" onclick="deleteBooking(${idx})">O‘chirish</button>
+        </div>
+      `).join('');
+    }
+
+    window.deleteBooking = (idx) => {
+      const items = getBookings();
+      items.splice(idx, 1);
+      localStorage.setItem('barber_sir_bookings', JSON.stringify(items));
+      renderHistory();
+    };
+
+    document.getElementById('clearHistory').addEventListener('click', () => {
+      localStorage.removeItem('barber_sir_bookings');
+      renderHistory();
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const booking = {
+        code: Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById('clientName').value.trim(),
+        phone: document.getElementById('clientPhone').value.trim(),
+        branch: branchSelect.value,
+        service: serviceSelect.value,
+        barber: barberSelect.value,
+        date: document.getElementById('bookDate').value,
+        time: document.getElementById('bookTime').value,
+        note: document.getElementById('bookNote').value.trim()
+      };
+      const items = getBookings();
+      items.unshift(booking);
+      localStorage.setItem('barber_sir_bookings', JSON.stringify(items));
+      renderHistory();
+
+      document.getElementById('receiptContent').innerHTML = `
+        <div class="receipt-row"><span>Bron kodi:</span><strong>#${booking.code}</strong></div>
+        <div class="receipt-row"><span>Mijoz:</span><strong>${booking.name}</strong></div>
+        <div class="receipt-row"><span>Filial:</span><strong>${booking.branch}</strong></div>
+        <div class="receipt-row"><span>Telefon:</span><strong>${booking.phone}</strong></div>
+        <div class="receipt-row"><span>Xizmat:</span><strong>${booking.service}</strong></div>
+        <div class="receipt-row"><span>Usta:</span><strong>${booking.barber}</strong></div>
+        <div class="receipt-row"><span>Sana / Vaqt:</span><strong>${booking.date}, ${booking.time}</strong></div>
+      `;
+      document.getElementById('receiptModal').classList.add('show');
+      e.target.reset();
+      document.getElementById('bookDate').valueAsDate = new Date();
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('receiptModal').classList.remove('show');
+    });
+    document.getElementById('closeGalModal').addEventListener('click', () => {
+      document.getElementById('galleryModal').classList.remove('show');
+    });
+
+    // Init
+    renderServices();
+    renderBarbers();
+    renderGallery();
+    renderBranches();
+    renderHistory();
+    loadBAItem(0);
+    applyStaggerDelays(document.getElementById('page-home'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+
+/* =====================================
+   BARBER KING — PREMIUM DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d5b477;
+    --black: #080909;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.header {
+    height: 85px;
+    width: 100%;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(5,6,6,.78);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+nav button:hover,
+nav button.selected {
+    color: var(--gold);
+}
+
+.header-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* PAGE BOOK EFFECT */
+
+.book {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    perspective: 1800px;
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    padding: 85px 5% 70px;
+    background: #101111;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: rotateY(-90deg);
+    transform-origin: left center;
+    transition:
+        transform .8s cubic-bezier(.65,0,.35,1),
+        opacity .6s,
+        visibility .8s;
+    backface-visibility: hidden;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: rotateY(0deg);
+    z-index: 2;
+}
+
+.page.turn-out {
+    opacity: 0;
+    visibility: hidden;
+    transform: rotateY(90deg);
+    z-index: 3;
+}
+
+.page.turn-in {
+    opacity: 1;
+    visibility: visible;
+    transform: rotateY(0deg);
+    z-index: 4;
+}
+
+/* HOME */
+
+#home {
+    background: #080909;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+}
+
+/* FULL SCREEN BACKGROUND */
+
+.background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #111;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.88),
+            rgba(0,0,0,.58),
+            rgba(0,0,0,.25)
+        ),
+        url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=2000&q=90");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.background.fade {
+    opacity: 0;
+}
+
+/* HERO */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    margin-top: 50px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero-content h1,
+.page-content h1,
+.about-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px,5vw,70px);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+.description {
+    color: #ddd;
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 500px;
+    margin: 25px 0;
+}
+
+.main-btn {
+    background: var(--gold);
+    color: #080909;
+    padding: 17px 25px;
+    border: none;
+    font-weight: 800;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* CENTER SLIDER */
+
+.slider {
+    position: absolute;
+    width: 340px;
+    height: 430px;
+    right: 9%;
+    top: 50%;
+    transform: translateY(-43%);
+    z-index: 3;
+}
+
+.slider-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(213,180,119,.5);
+    box-shadow: 0 20px 70px rgba(0,0,0,.6);
+    transition: opacity .5s, transform .5s;
+}
+
+.slider-image.fade {
+    opacity: 0;
+    transform: scale(.96);
+}
+
+.slider-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 35px 20px 20px;
+    background: linear-gradient(transparent,rgba(0,0,0,.95));
+}
+
+.slider-caption span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.slider-caption h2 {
+    margin: 8px 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.slider-caption p {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.bottom-label {
+    position: absolute;
+    bottom: 30px;
+    left: 5%;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+/* SERVICES */
+
+.page-content {
+    padding-top: 90px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.page-content h1,
+.about-text h1 {
+    margin-bottom: 45px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.service-card {
+    position: relative;
+    overflow: hidden;
+    padding: 35px 25px;
+    background: #191a19;
+    border: 1px solid #303030;
+    min-height: 250px;
+    cursor: pointer;
+    transition: .45s ease;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(213,180,119,.15),
+        transparent
+    );
+    transition: left .6s;
+    pointer-events: none;
+}
+
+.service-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    border-color: var(--gold);
+    background: #22201b;
+    box-shadow: 0 15px 35px rgba(213,180,119,.15);
+}
+
+.service-card:hover::before {
+    left: 100%;
+}
+
+.service-card span {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 28px;
+    transition: .4s;
+}
+
+.service-card:hover span {
+    transform: scale(1.3);
+    color: #f5d69c;
+}
+
+.service-card h2 {
+    font-size: 15px;
+    margin: 30px 0 15px;
+    transition: .4s;
+}
+
+.service-card:hover h2 {
+    color: var(--gold);
+}
+
+.service-card p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.service-card strong {
+    display: block;
+    margin-top: 22px;
+    color: var(--gold);
+    transition: .4s;
+}
+
+.service-card:hover strong {
+    transform: translateX(8px);
+}
+
+/* ABOUT */
+
+.about-layout {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.about-photo {
+    width: 45%;
+    height: 500px;
+    background: url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85") center/cover;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text p:not(.eyebrow) {
+    color: #aaa;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* CONTACT */
+
+.contact-content {
+    text-align: center;
+}
+
+.contact-box {
+    max-width: 500px;
+    margin: 0 auto 35px;
+    padding: 35px;
+    background: #191a19;
+    border: 1px solid #39342a;
+}
+
+.contact-box h2 {
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.contact-box p {
+    color: #ccc;
+    margin: 15px 0;
+}
+
+/* PAGE NAVIGATION */
+
+.page-counter {
+    position: fixed;
+    right: 5%;
+    bottom: 30px;
+    z-index: 90;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.page-arrows {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 90;
+}
+
+.page-arrows button {
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    background: rgba(0,0,0,.6);
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 20px;
+    transition: .3s;
+}
+
+.page-arrows button:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .header-label {
+        display: none;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav button {
+        font-size: 9px;
+    }
+
+    .slider {
+        width: 270px;
+        height: 350px;
+        right: 5%;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    body {
+        overflow: hidden;
+    }
+
+    .header {
+        height: auto;
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    nav button {
+        white-space: nowrap;
+    }
+
+    .page {
+        padding: 120px 6% 70px;
+    }
+
+    #home {
+        display: block;
+    }
+
+    .hero-content {
+        margin-top: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .slider {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        height: 230px;
+        margin-top: 30px;
+    }
+
+    .service-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-layout {
+        display: block;
+    }
+
+    .about-photo {
+        width: 100%;
+        height: 260px;
+        margin-bottom: 25px;
+    }
+
+    .about-text h1,
+    .page-content h1 {
+        font-size: 36px;
+    }
+
+    .gallery-grid img {
+        height: 250px;
+    }
+
+    .page-counter {
+        font-size: 18px;
+        bottom: 22px;
+    }
+
+    .page-arrows {
+        left: 35%;
+        bottom: 15px;
+    }
+}
+
+/* =====================================
+   BARBER KING — INNER PAGE BACKGROUNDS
+===================================== */
+
+.page.photo-bg {
+    isolation: isolate;
+    background: #080909;
+}
+
+.page.photo-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.88),
+            rgba(0,0,0,.72),
+            rgba(0,0,0,.55)
+        ),
+        var(--page-photo);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 1;
+    transition: opacity .7s ease;
+    pointer-events: none;
+}
+
+.page.photo-bg.bg-fade::before {
+    opacity: .15;
+}
+
+#services .page-content,
+#about .about-layout,
+#contact .page-content {
+    position: relative;
+    z-index: 2;
+}
